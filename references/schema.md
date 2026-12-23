@@ -64,3 +64,41 @@ vault.py export --out vault.md                导出
 - 未处理（inbox+read）> 50 条：**暂停新增**，先清 20 条
 - 同一主题已有 5 条以上：先读完/合并，再收新的
 - 只有"标题+链接"没有 note：要么当场补一句，要么不收
+
+---
+
+## 平台字段（小红书 / 抖音 / B站 优化）
+
+| 字段 | 说明 |
+|---|---|
+| `platform` | xiaohongshu / douyin / bilibili / web / other（`parse`/`add` 自动识别） |
+| `pid` | 平台内容 ID：小红书 24 位笔记 ID / 抖音视频 ID / B站 BV 号（去重键之一） |
+| `folder` | **收藏夹名**（小红书最重要：作品集参考 / 配色 / 标题钩子 / 稍后再看…） |
+| `author` | 作者 / UP主 |
+| `hook` | 标题钩子 / 前 3 秒 / 为什么点进去 |
+| `points` | **可复用点**：配色/版式/结构/步骤/时间戳/工具清单 |
+| `published` | 发布日期（可选） |
+| `content_type` | 图文 / 视频 |
+
+旧库用 `ALTER TABLE` 自动迁移（`init` 或任意命令首次运行即补列）。
+
+## 新增命令
+
+```bash
+vault.py parse "分享文本或链接"                  # 识别平台/ID/标题
+vault.py parse --add --folder "配色" "分享文本"   # 识别并入库
+vault.py folders                                 # 收藏夹清单（含未处理数）
+vault.py list --platform xiaohongshu --folder "作品集参考"
+vault.py list --stale 14
+vault.py stats                                   # 含按平台统计
+```
+
+## 平台细节
+
+- 小红书：见 `platforms/xiaohongshu.md`（分享文本格式、短链无 ID、5 类信息、action 模板、坑）
+- 抖音：见 `platforms/douyin.md`
+- B站：见 `platforms/bilibili.md`
+
+## 合规
+
+只处理自己手动收藏的链接；不批量爬取、不绕过登录；引用保留作者与链接；仿作注明参考来源。
