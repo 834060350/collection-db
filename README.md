@@ -60,6 +60,29 @@ collection-db/
 - 摘要/可执行点需来自原文（抓不到写 `[待确认]`）
 - 数据库在本机，导出前自行检查敏感内容
 
+
+## 平台优化（小红书 / 抖音 / B站）
+
+- **小红书（重点）**：识别 `/explore/<id>` 与 `xhslink.com`；`folder` = 收藏夹名；`hook` = 标题钩子；`points` = 可复用点；`action` 写「仿/改/用」；短链无 ID 时先拿完整链接
+- **抖音**：识别 `/video/<id>`、分享文本「【xxx的作品】」提作者；提取前 3 秒钩子 / 结构
+- **B站**：识别 BV 号；`folder` 常为「稍后再看」；`points` 记时间戳与工具清单
+
+字段新增：`platform / author / folder / pid / hook / points / published / content_type`；旧库自动 ALTER 迁移。
+
+新命令：
+
+```bash
+python scripts/vault.py parse "分享文本"                 # 识别平台/ID/标题
+python scripts/vault.py parse --add --folder "配色" "分享文本"
+python scripts/vault.py folders                          # 收藏夹清单
+python scripts/vault.py list --platform xiaohongshu --folder "作品集参考"
+python scripts/vault.py stats                            # 含按平台统计
+```
+
+参考：`references/platforms/xiaohongshu.md`、`douyin.md`、`bilibili.md`；样例：`examples/share-texts.md`、`examples/demo-items.jsonl`（18 条：小红书 11 / 抖音 3 / B站 3 / 网页 1）。
+
+演示实测：导入 18 条；按平台：小红书 11（未处理 10）/ 抖音 3 / B站 3；收藏夹 13 个；`parse` 三平台识别正确。
+
 ## 相关
 
 - 合集仓库：[834060350/ai-studio-skills](https://github.com/834060350/ai-studio-skills) —— 全部 10 个技能、工作台、演示与需求调研
