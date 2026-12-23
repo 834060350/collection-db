@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.db
+vault.db
+.DS_Store
+Thumbs.db
